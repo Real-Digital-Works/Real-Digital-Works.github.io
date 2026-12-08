@@ -113,25 +113,23 @@ async function main() {
   );
   console.log(`[fetch-content] Found ${pages.length} custom page(s)`);
 
-  // Deep-merge: Firestore values win, seed fills any gaps.
-  // Arrays such as `projects` would otherwise replace the git list entirely
-  // (live Work stayed on Plot Atelier and dropped new client sites).
-  const liveProjects = Array.isArray(firestoreData.projects)
+  // Deep-merge: Firestore values win, seed fills any gaps for missing keys.
+  //
+  // Projects: when cms/content has a `projects` array, use it as-is. Do NOT
+  // re-append every git content.json project that is missing from Firestore —
+  // that resurrected indicative demos (Atlas, Enquiry desk, Plot Atelier) on
+  // the public /work bake while Admin (live Firestore) had no row to Hide.
+  // Featured client sites are force-merged at runtime by mergeProjects() in
+  // src/lib/content.ts (FEATURED_CLIENT_PROJECTS). Seed projects are only used
+  // when Firestore has no projects key at all (local / first-run fallback).
+  const projects = Array.isArray(firestoreData.projects)
     ? firestoreData.projects
     : existing.projects;
-  const liveSlugs = new Set(
-    (Array.isArray(liveProjects) ? liveProjects : [])
-      .map((item) => item && item.slug)
-      .filter(Boolean),
-  );
-  const extraProjects = (Array.isArray(existing.projects) ? existing.projects : []).filter(
-    (item) => item && item.slug && !liveSlugs.has(item.slug),
-  );
 
   const merged = {
     ...existing,
     ...firestoreData,
-    projects: [...extraProjects, ...(Array.isArray(liveProjects) ? liveProjects : [])],
+    projects,
     blogs,
     pages,
     version: (existing.version ?? 1),

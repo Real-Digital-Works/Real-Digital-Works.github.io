@@ -367,60 +367,6 @@
       "accent": "#111111",
       "image": "/work/tpob.png",
       "liveUrl": "https://tpob.co.uk/"
-    },
-    {
-      "status": "Live sample",
-      "work": "Art direction, interaction, and a full marketing site: home, work, method, studio, contact. Smooth scrolling, a living hero field, and a tone that feels like a practice rather than a template.",
-      "client": "Sample — interior landscape studio",
-      "summary": "A cinematic site for a landscape and interior practice. Built to show what a distinctive brand experience looks like when motion, type and space are treated as the product, not decoration.",
-      "slug": "plot-atelier",
-      "kind": "Brand website",
-      "tags": [
-        "Next-adjacent React",
-        "Motion",
-        "Brand"
-      ],
-      "year": "2026",
-      "outcome": "A piece we can put in front of design, architecture and training clients as proof we do not ship generic agency skins. Built in Cursor as a working sample for this new brand.",
-      "problem": "Most interior and architecture sites look like property portals: grids of beige photos and a contact form. The work is better than the website.",
-      "title": "Plot Atelier",
-      "accent": "#c45d3a"
-    },
-    {
-      "summary": "An assistant that answers the questions a studio is asked fifty times a week, then books a call instead of dumping another unread email on the floor.",
-      "accent": "#1857EC",
-      "work": "Scoped conversation flows, calendar booking, handoff to a human when the question is real. Built on the actual questions the Kennington studio already hears.",
-      "title": "Enquiry desk",
-      "problem": "High volume of small enquiries (courses, software, quotes) sitting in inboxes. Big clients and tiny individual contributors all arrive through the same door.",
-      "outcome": "A product shape we will refine with stakeholders. Shown here so the offer is visible, not just 'we do AI'.",
-      "year": "Draft",
-      "status": "Indicative",
-      "tags": [
-        "AI",
-        "Automation",
-        "Product"
-      ],
-      "client": "Indicative — training & services",
-      "slug": "enquiry-desk",
-      "kind": "AI + operations"
-    },
-    {
-      "tags": [
-        "App",
-        "Cloud",
-        "QA"
-      ],
-      "title": "Atlas",
-      "kind": "Custom application",
-      "slug": "atlas-portal",
-      "client": "Indicative — growing firm",
-      "summary": "A client portal: jobs, files, invoices, and status in one place so nobody is hunting WhatsApp for the latest PDF.",
-      "year": "Draft",
-      "status": "Indicative",
-      "accent": "#7c6cff",
-      "work": "Authenticated app, roles, document store, simple status. Cloud hosted, owned by the client, designed so a project manager can run it without an engineer on every click.",
-      "problem": "Work lives in email threads. Clients ask 'where are we?' and the answer is a screenshot of a spreadsheet.",
-      "outcome": "Placeholder for the software side of the practice. Real case study to replace this after the first paid build."
     }
   ],
   "sectors": [

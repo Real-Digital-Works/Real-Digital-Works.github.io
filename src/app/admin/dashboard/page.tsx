@@ -539,7 +539,11 @@ export default function AdminDashboard() {
     setServicePagesList(nextServices);
     if (d.faq) setFaqData(d.faq as FaqItem[]);
     if (d.packages) setPackagesData(d.packages as Package[]);
-    if (Array.isArray(d.projects)) setProjectsData(mergeProjects(d.projects as Project[]));
+    // Same merge as public /work: Firestore list + FEATURED_CLIENT_PROJECTS only
+    // (never re-append indicative git seeds). Soft-hide writes into this array on Save.
+    setProjectsData(
+      mergeProjects(Array.isArray(d.projects) ? (d.projects as Project[]) : undefined),
+    );
     if (d.process) setProcessData(d.process as ProcessStep[]);
     if (d.disciplines) setDisciplinesData(d.disciplines as Discipline[]);
     setLegalData(mergeLegal(d.legal as Partial<LegalContent> | undefined));

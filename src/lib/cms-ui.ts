@@ -71,7 +71,7 @@ export const CTA_DEFS: CtaDef[] = [
   cta("header.megaTalk", "Services menu · Talk to us", "Talk to us →", "/contact"),
   cta("home.allServices", "Home · All services", "All services →", "/services"),
   cta("home.allWork", "Home · All work", "All work", "/work"),
-  cta("home.openCase", "Home · Open the case", "Open the case →", "/work/plot-atelier"),
+  cta("home.openCase", "Home · Open the case", "Open the case →", "/work/coopers-gang"),
   cta("about.brief", "About · Start a brief", "Start a brief", "/contact"),
   cta("work.brief", "Work · Start a similar brief", "Start a similar brief", "/contact"),
   cta("work.pricing", "Work · See pricing", "See pricing", "/pricing"),

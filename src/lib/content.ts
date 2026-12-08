@@ -635,8 +635,9 @@ export function isDirectUrlLive(item: { status?: string; hidden?: boolean }): bo
 
 /**
  * Live client sites that must survive a Firestore overlay.
- * Vercel `fetch-content.js` replaces content.json with cms/content, which
- * historically dropped git-only case studies (Plot Atelier stayed, these vanished).
+ * Vercel `fetch-content.js` bakes cms/content into content.json; mergeProjects
+ * prepends any of these slugs missing from that array. Do not use this list for
+ * indicative demos — those must not reappear when Admin never saved them.
  */
 export const FEATURED_CLIENT_PROJECTS: Project[] = [
   {
@@ -723,9 +724,10 @@ export const FEATURED_CLIENT_PROJECTS: Project[] = [
 
 /**
  * Merge CMS case studies. An empty visible list is a real value (every item may be hidden).
- * Seed is used only when the list is missing entirely, not when it is empty.
- * Featured client sites are prepended when their slug is absent from CMS (including
- * after a Firestore fetch that only contains the older sample work).
+ * Seed (`content.projects`) is used only when `raw` is missing entirely, not when it is empty.
+ * When `raw` is an array (Firestore / Admin), only FEATURED_CLIENT_PROJECTS are force-prepended
+ * if absent — other git seed rows are never re-appended (that path used to surface Atlas etc.
+ * on the public site while Admin showed Firestore-only and could not Hide them).
  */
 export function mergeProjects(raw?: Project[] | null): Project[] {
   const seed = [

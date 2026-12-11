@@ -71,14 +71,9 @@ export function Footer() {
             <CmsLink ctaId="footer.modernSlavery" href="/modern-slavery" className="block py-1 hover:text-tech">
               Modern Slavery Policy
             </CmsLink>
-            <CmsLink
-              ctaId="footer.parent"
-              href="https://www.realanimationworks.com"
-              className="block py-1 hover:text-tech"
-              target="_blank"
-            >
+            <CmsText path="site.parent" as="span" className="block py-1">
               {site.parent}
-            </CmsLink>
+            </CmsText>
           </div>
           <div>
             <h4 className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-fg uppercase">

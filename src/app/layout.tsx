@@ -114,9 +114,6 @@ const localBusinessJsonLd = {
     "SEO and search",
     "3D, video and motion",
   ],
-  sameAs: [
-    "https://www.realanimationworks.com",
-  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

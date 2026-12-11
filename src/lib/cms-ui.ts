@@ -95,9 +95,6 @@ export const CTA_DEFS: CtaDef[] = [
   cta("footer.privacy", "Footer · Privacy Policy", "Privacy Policy", "/privacy"),
   cta("footer.terms", "Footer · Terms", "Terms", "/terms"),
   cta("footer.modernSlavery", "Footer · Modern Slavery Policy", "Modern Slavery Policy", "/modern-slavery"),
-  cta("footer.parent", "Footer · Parent studio", "Real Animation Works", "https://www.realanimationworks.com", {
-    labelPath: "site.parent",
-  }),
   cta("footer.phone", "Footer · Phone", "020 7720 2581", "tel:+442077202581", {
     labelPath: "site.phone",
     hrefPath: "site.phoneHref",

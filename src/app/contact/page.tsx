@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { CmsLink } from "@/components/visual-editor/CmsLink";
 import { CmsText } from "@/components/visual-editor/CmsText";
 import { site, seo, pageIntros } from "@/lib/content";
+import { SOCIAL_LINKS } from "@/lib/cms-ui";
 import { brandedTitle, shareTitle } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -114,6 +115,23 @@ export default async function ContactPage({
                 <dt className="text-[13.5px] text-fg/50">Parent company</dt>
                 <dd className="mt-1 text-lg font-medium">
                   <CmsText path="site.parent">{site.parent}</CmsText>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[13.5px] text-fg/50">Follow</dt>
+                <dd className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-lg font-medium">
+                  {SOCIAL_LINKS.map((item) => (
+                    <CmsLink
+                      key={item.id}
+                      ctaId={item.id}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-tech"
+                    >
+                      {item.label}
+                    </CmsLink>
+                  ))}
                 </dd>
               </div>
             </dl>

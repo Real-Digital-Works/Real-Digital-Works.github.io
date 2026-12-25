@@ -30,6 +30,14 @@ function readText(draft: Content | null | undefined, path: string): string {
 
 export type CmsCta = { label: string; href: string };
 
+/** Public social profiles. Footer/contact CTAs and JSON-LD sameAs share these URLs. */
+export const SOCIAL_LINKS = [
+  { id: "footer.youtube", label: "YouTube", href: "https://www.youtube.com/@realdigitalworks" },
+  { id: "footer.instagram", label: "Instagram", href: "https://www.instagram.com/realdigitalworks" },
+  { id: "footer.tiktok", label: "TikTok", href: "https://www.tiktok.com/@realdigitalworks" },
+  { id: "footer.linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/real-digital-works" },
+] as const;
+
 export type CtaDef = {
   id: string;
   title: string;
@@ -104,6 +112,7 @@ export const CTA_DEFS: CtaDef[] = [
     hrefPath: "site.emailHref",
   }),
   cta("footer.logo", "Footer · Logo", "Real Digital Works", "/"),
+  ...SOCIAL_LINKS.map((item) => cta(item.id, `Footer · ${item.label}`, item.label, item.href)),
   cta("contact.phone", "Contact · Call", "Call", "tel:+442077202581"),
   cta("contact.whatsapp", "Contact · WhatsApp", "WhatsApp", "https://wa.me/447970325184", {
     labelPath: "site.whatsapp",
@@ -410,6 +419,7 @@ export function destinationGroups(draft: Content): { group: string; items: { lab
     { label: "Email (mailto)", href: draft.site.emailHref },
     { label: "Phone (tel)", href: draft.site.phoneHref },
   ];
+  const social = SOCIAL_LINKS.map((item) => ({ label: item.label, href: item.href }));
   return [
     { group: "Pages", items: site },
     { group: "Services", items: services },
@@ -418,6 +428,7 @@ export function destinationGroups(draft: Content): { group: string; items: { lab
     { group: "Custom pages", items: pages },
     { group: "Legal", items: legal },
     { group: "Direct contact", items: contact },
+    { group: "Social", items: social },
   ].filter((group) => group.items.length > 0);
 }
 

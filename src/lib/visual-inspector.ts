@@ -96,6 +96,10 @@ function pageCoreItems(pathname: string, draft: Content): InspectorItem[] {
       items.push(linkItem("contact.phone", "Call button"));
       items.push(linkItem("contact.whatsapp", "WhatsApp button"));
       items.push(linkItem("contact.email", "Email button"));
+      items.push(linkItem("footer.youtube", "YouTube"));
+      items.push(linkItem("footer.instagram", "Instagram"));
+      items.push(linkItem("footer.tiktok", "TikTok"));
+      items.push(linkItem("footer.linkedin", "LinkedIn"));
     }
     return items;
   }
@@ -262,7 +266,17 @@ export function groupIdForSelection(selection: InspectorSelection | null, pathna
   if (selection.kind === "link") {
     const id = selection.id;
     if (id.startsWith("header.")) return "header";
-    if (id === "footer.phone" || id === "footer.email" || id === "footer.logo") return "footer-studio";
+    if (
+      id === "footer.phone" ||
+      id === "footer.email" ||
+      id === "footer.logo" ||
+      id === "footer.youtube" ||
+      id === "footer.instagram" ||
+      id === "footer.tiktok" ||
+      id === "footer.linkedin"
+    ) {
+      return "footer-studio";
+    }
     if (id === "footer.privacy" || id === "footer.terms" || id === "footer.modernSlavery") return "footer-legal";
     if (id.startsWith("footer.")) return "footer-company";
     if (id.startsWith("hero.")) return "page";
@@ -329,6 +343,10 @@ export function buildInspectorGroups(
         textItem("footerCopy.colStudio", "Studio heading"),
         linkItem("footer.phone", "Studio phone"),
         linkItem("footer.email", "Studio email"),
+        linkItem("footer.youtube", "YouTube"),
+        linkItem("footer.instagram", "Instagram"),
+        linkItem("footer.tiktok", "TikTok"),
+        linkItem("footer.linkedin", "LinkedIn"),
         textItem("site.address.0", "Studio address line 1"),
         textItem("site.address.1", "Studio address line 2"),
         textItem("site.address.2", "Studio address line 3"),

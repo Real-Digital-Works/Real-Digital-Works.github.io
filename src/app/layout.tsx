@@ -3,7 +3,8 @@ import { Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PublicChrome } from "@/components/PublicChrome";
-import { site, seo } from "@/lib/content";
+import content, { site, seo } from "@/lib/content";
+import { SOCIAL_LINKS, resolveCta } from "@/lib/cms-ui";
 import { canonicalOrigin, siteImageUrl } from "@/lib/canonical-url";
 import { metaDescription } from "@/lib/seo";
 import "./globals.css";
@@ -66,6 +67,7 @@ const localBusinessJsonLd = {
   alternateName: site.parent,
   description: site.description,
   url: origin,
+  sameAs: SOCIAL_LINKS.map((item) => resolveCta(content, item.id).href),
   image: {
     "@type": "ImageObject",
     url: siteImage,

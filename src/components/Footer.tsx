@@ -8,6 +8,7 @@ import {
 import { listedServiceRecords } from "@/lib/services-data";
 import { CmsLink } from "@/components/visual-editor/CmsLink";
 import { CmsText } from "@/components/visual-editor/CmsText";
+import { SOCIAL_LINKS } from "@/lib/cms-ui";
 
 const groups = ["Build", "Grow", "Create", "Support"] as const;
 const colPath: Record<(typeof groups)[number], string> = {
@@ -57,6 +58,20 @@ export function Footer() {
             <CmsText path="site.footerBlurb" as="p" className="mt-4 max-w-[34ch] text-fg/55">
               {site.footerBlurb || DEFAULT_FOOTER_BLURB}
             </CmsText>
+            <nav aria-label="Social" className="mt-5 flex flex-wrap gap-x-4 gap-y-1">
+              {SOCIAL_LINKS.map((item) => (
+                <CmsLink
+                  key={item.id}
+                  ctaId={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-tech"
+                >
+                  {item.label}
+                </CmsLink>
+              ))}
+            </nav>
           </div>
           <div>
             <h4 className="mb-3 text-[13px] font-semibold tracking-[0.12em] text-fg uppercase">

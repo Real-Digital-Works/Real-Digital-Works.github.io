@@ -862,7 +862,7 @@ export default function AdminDashboard() {
     } catch (e) {
       logFirestoreIssue("admin users fetch", e);
     }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   function buildLiveContentPayload() {
     return {
@@ -1801,7 +1801,7 @@ export default function AdminDashboard() {
                     </button>
 
                     {blogsData.length === 0 ? (
-                      <Card><p className="text-sm text-white/40">No blog posts yet. Click "New post" to get started.</p></Card>
+                      <Card><p className="text-sm text-white/40">No blog posts yet. Click &quot;New post&quot; to get started.</p></Card>
                     ) : (
                       <>
                         <div className="space-y-3">
@@ -1989,7 +1989,7 @@ export default function AdminDashboard() {
                     </button>
 
                     {pagesData.length === 0 ? (
-                      <Card><p className="text-sm text-white/40">No custom pages yet. Click "New page" to get started.</p></Card>
+                      <Card><p className="text-sm text-white/40">No custom pages yet. Click &quot;New page&quot; to get started.</p></Card>
                     ) : (
                       <div className="space-y-3">
                         {pagesData.map((pg) => (
@@ -2268,7 +2268,7 @@ export default function AdminDashboard() {
                   </div>
                   {usersData.length === 0 ? (
                     <div>
-                      <p className="text-sm text-white/40">Click "Refresh" to load the user list.</p>
+                      <p className="text-sm text-white/40">Click &quot;Refresh&quot; to load the user list.</p>
                       <button onClick={fetchUsers} className="mt-3 text-sm text-[#60a5fa] hover:underline">Load users</button>
                     </div>
                   ) : (
@@ -2351,7 +2351,7 @@ export default function AdminDashboard() {
                     </p>
                   )}
                   <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 p-4 text-sm text-blue-200/70 leading-relaxed">
-                    <strong className="text-blue-300">How it works:</strong> "Save &amp; Deploy" writes content to Firestore, then the server POSTs to the shared Vercel hook (from <code className="rounded bg-white/10 px-1">DEPLOY_HOOK_URL</code> or the optional override above). The hook is never called from your browser, so CORS and per-user paste are not an issue. Vercel starts a new build — GitHub Actions then runs <code className="rounded bg-white/10 px-1">scripts/fetch-content.js</code> and the public site updates in about 60–90 seconds.
+                    <strong className="text-blue-300">How it works:</strong> &quot;Save &amp; Deploy&quot; writes content to Firestore, then the server POSTs to the shared Vercel hook (from <code className="rounded bg-white/10 px-1">DEPLOY_HOOK_URL</code> or the optional override above). The hook is never called from your browser, so CORS and per-user paste are not an issue. Vercel starts a new build — GitHub Actions then runs <code className="rounded bg-white/10 px-1">scripts/fetch-content.js</code> and the public site updates in about 60–90 seconds.
                   </div>
                 </Card>
 

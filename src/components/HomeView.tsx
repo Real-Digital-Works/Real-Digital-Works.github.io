@@ -10,6 +10,7 @@ import { HeroScene } from "@/components/HeroScene";
 import { Marquee } from "@/components/Marquee";
 import { OfferBoard } from "@/components/OfferBoard";
 import { StudioChat } from "@/components/StudioChat";
+import { StudioProductCard } from "@/components/StudioProductCard";
 import { CmsLink } from "@/components/visual-editor/CmsLink";
 import {
   CmsText,
@@ -387,6 +388,8 @@ export function HomeView() {
           <StudioChat />
         </div>
       </section>
+
+      <StudioProductCard />
 
       {featuredProjects.length > 0 && (
       <section className="work-block relative z-10 pb-14 md:pb-16">
